@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster</title>
+  <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;                 /* volledige hoogte */
+  display: flex;                 
+  justify-content: center;       /* horizontaal centreren */
+  align-items: center;           /* verticaal centreren */
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: url(background.jpg) no-repeat center center;
+  background-size: cover;
+  z-index: 0;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7); /* 50% zwart */
+}
+
+.poster-con {
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px); /* start iets lager */
+  transition: none;  
+  border: 3px transparent solid;
+  box-shadow: black 0px 0px 10px;
+  width: 500px;
+  height: 600px; 
+  border-radius: 10px;         
+}
+
+.geert {
+  position: absolute;
+  bottom: 180px;
+}
+
+.qr-code {
+  display: flex;
+  justify-content: flex-start;
+  width: 500px;
+}
+
+.qr {
+  display: flex;
+  
+}
+
+.footer-1 {
+  position: absolute;
+  bottom: -3px;
+  border-radius: 10px;
+  width: 508px;
+  height: 100px;
+  background-color: #6a0005;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-1 {
+  position: absolute;
+  margin: 0;   
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: white;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  animation: breath 4s ease-in-out infinite;
+}
+
+@keyframes breath {
+  0% {
+    color: white;
+  }
+  50% {
+    color: red;
+    text-shadow: red 0 0 20px;
+  }
+  100% {
+    color: white;
+  }
+}
+
+.footer-2 {
+  position: absolute;
+  bottom: 90px;
+  width: 508px;
+  height: 97px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #032950;
+}
+
+.highlight {
+  display: inline-block;
+  animation: pulse 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+
+  }
+  50% {
+    transform: scale(1.1);
+    text-shadow: white 0 0 20px;
+  }
+  100% {
+    transform: scale(1);
+
+  }
+}
+
+.text-2 {
+  position: absolute;
+  margin: 0;   
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: white;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  
+}
+
+
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-text span {
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-size: 120px;
+  color: white;
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+}
+
+/* Glowing overlay */
+.loading-text span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #1DCD9F;
+  opacity: 0;
+}
+
+.button-con {
+  display: flex;
+  text-align: center;
+  position: relative;
+  font-family: Arial, Helvetica, sans-serif;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(50px); /* start lager */
+  
+}
+
+.stemop {
+  text-align: center;
+  height: 100px;
+  width: 200px;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 150px;
+  border-radius: 10px;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  background-color: white;
+}
+
+.stemop a {
+  text-decoration: none;
+  color: black;
+}
+
+.duim {
+  position: absolute;
+  left: 450px;
+  top: 10px;
+  opacity: 0;
+}
+
+</style>
+</head>
+<body>
+  <div class="background">
+  </div>
+
+    <div id="loading">
+        <div class="loading-text" id="name-loader">
+          <span data-text="P">P</span>
+          <span data-text="V">V</span>
+          <span data-text="V">V</span>
+        </div>
+    </div>
+
+    <img class="duim" src="thumbsup.png" alt="" width="300px">
+
+    <div class="poster-con">
+      <div class="qr-code">
+        <img class="qr" src="qr code.png" alt="qr-code" height="120px" width="120px">
+      </div>
+      <img class="geert" src="geert.png" alt="geert" width="500px" height="500px">
+      <div class="footer-1">
+        <p class="text-1">STEM PVV</p>
+      </div>
+      <div class="footer-2">
+        <p class="text-2">DIT IS <span class="highlight">UW</span> LAND!</p>
+      </div>
+    </div>
+    <div class="button-con">
+      <button class="stemop"><a href="https://www.pvv.nl">STEM HIER</a></button>
+    </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="script.js" defer></script>
+
+</body>
+</html>
